@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class UsersService {
@@ -25,12 +26,24 @@ export class UsersService {
     });
   }
 
+  async buscarPorEmail(email: string) {
+    return this.prisma.user.findFirst({
+      where: {
+        email,
+        deletedAt: null,
+        ativo: true,
+      },
+    });
+  }
+  
   async criar(dados: any) {
+    const senhaCriptografada = await bcrypt.hash(dados.senhaHash, 10);
+
     return this.prisma.user.create({
       data: {
         nome: dados.nome,
         email: dados.email,
-        senhaHash: dados.senhaHash,
+        senhaHash: senhaCriptografada,
         role: dados.role ?? 'DOCENTE',
         ativo: dados.ativo ?? true,
       },
@@ -38,12 +51,16 @@ export class UsersService {
   }
 
   async atualizar(id: string, dados: any) {
+    const senhaCriptografada = dados.senhaHash
+      ? await bcrypt.hash(dados.senhaHash, 10)
+      : undefined;
+
     return this.prisma.user.update({
       where: { id },
       data: {
         nome: dados.nome,
         email: dados.email,
-        senhaHash: dados.senhaHash,
+        senhaHash: senhaCriptografada,
         role: dados.role,
         ativo: dados.ativo,
       },

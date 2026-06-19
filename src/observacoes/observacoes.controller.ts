@@ -1,7 +1,9 @@
-import { Body, Controller, Get, Param, Post } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, UseGuards } from '@nestjs/common';
 import { ObservacoesService } from './observacoes.service';
 import { CreateObservacaoDto } from './dto/create-observacao.dto';
+import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
 
+@UseGuards(JwtAuthGuard)
 @Controller('observacoes')
 export class ObservacoesController {
   constructor(

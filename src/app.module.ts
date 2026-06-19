@@ -9,9 +9,10 @@ import { UsersModule } from './users/users.module';
 import { UnidadesCurricularesModule } from './unidades-curriculares/unidades-curriculares.module';
 import { AulasModule } from './aulas/aulas.module';
 import { ObservacoesModule } from './observacoes/observacoes.module';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
-  imports: [PrismaModule, TurmasModule, AlunosModule, DocentesModule, UsersModule, UnidadesCurricularesModule, AulasModule, ObservacoesModule],
+  imports: [PrismaModule, TurmasModule, AlunosModule, DocentesModule, UsersModule, UnidadesCurricularesModule, AulasModule, ObservacoesModule, AuthModule],
   controllers: [AppController],
   providers: [AppService],
 })

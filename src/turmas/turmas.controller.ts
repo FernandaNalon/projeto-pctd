@@ -1,11 +1,31 @@
-import { Body, Controller, Delete, Get, Param, Post, Put } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Post,
+  Put,
+  UseGuards,
+} from '@nestjs/common';
+
 import { TurmasService } from './turmas.service';
+
 import { CreateTurmaDto } from './dto/create-turma.dto';
 import { UpdateTurmaDto } from './dto/update-turma.dto';
 
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+
+import { Roles } from '../auth/decorators/roles.decorator';
+import { RolesGuard } from '../auth/guards/roles.guard';
+
+@UseGuards(JwtAuthGuard, RolesGuard)
+
 @Controller('turmas')
 export class TurmasController {
-  constructor(private readonly turmasService: TurmasService) {}
+  constructor(
+    private readonly turmasService: TurmasService,
+  ) {}
 
   @Get()
   listar() {
@@ -18,16 +38,22 @@ export class TurmasController {
   }
 
   @Post()
+  @Roles('ADMIN', 'COORDENACAO')
   criar(@Body() dados: CreateTurmaDto) {
     return this.turmasService.criar(dados);
   }
 
   @Put(':id')
-  atualizar(@Param('id') id: string, @Body() dados: UpdateTurmaDto) {
+  @Roles('ADMIN', 'COORDENACAO')
+  atualizar(
+    @Param('id') id: string,
+    @Body() dados: UpdateTurmaDto,
+  ) {
     return this.turmasService.atualizar(id, dados);
   }
 
   @Delete(':id')
+  @Roles('ADMIN')
   remover(@Param('id') id: string) {
     return this.turmasService.remover(id);
   }

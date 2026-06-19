@@ -1,7 +1,25 @@
-import { Body, Controller, Delete, Get, Param, Post, Put } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Post,
+  Put,
+  UseGuards,
+} from '@nestjs/common';
+
 import { UnidadesCurricularesService } from './unidades-curriculares.service';
+
 import { CreateUnidadeCurricularDto } from './dto/create-unidade-curricular.dto';
 import { UpdateUnidadeCurricularDto } from './dto/update-unidade-curricular.dto';
+
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+
+import { Roles } from '../auth/decorators/roles.decorator';
+import { RolesGuard } from '../auth/guards/roles.guard';
+
+@UseGuards(JwtAuthGuard, RolesGuard)
 
 @Controller('unidades-curriculares')
 export class UnidadesCurricularesController {
@@ -20,11 +38,13 @@ export class UnidadesCurricularesController {
   }
 
   @Post()
+  @Roles('ADMIN', 'COORDENACAO')
   criar(@Body() dados: CreateUnidadeCurricularDto) {
     return this.unidadesCurricularesService.criar(dados);
   }
 
   @Put(':id')
+  @Roles('ADMIN', 'COORDENACAO')
   atualizar(
     @Param('id') id: string,
     @Body() dados: UpdateUnidadeCurricularDto,
@@ -33,6 +53,7 @@ export class UnidadesCurricularesController {
   }
 
   @Delete(':id')
+  @Roles('ADMIN')
   remover(@Param('id') id: string) {
     return this.unidadesCurricularesService.remover(id);
   }
