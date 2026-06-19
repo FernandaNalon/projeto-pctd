@@ -1,5 +1,7 @@
 import { Body, Controller, Delete, Get, Param, Post, Put } from '@nestjs/common';
 import { UnidadesCurricularesService } from './unidades-curriculares.service';
+import { CreateUnidadeCurricularDto } from './dto/create-unidade-curricular.dto';
+import { UpdateUnidadeCurricularDto } from './dto/update-unidade-curricular.dto';
 
 @Controller('unidades-curriculares')
 export class UnidadesCurricularesController {
@@ -18,12 +20,15 @@ export class UnidadesCurricularesController {
   }
 
   @Post()
-  criar(@Body() dados: any) {
+  criar(@Body() dados: CreateUnidadeCurricularDto) {
     return this.unidadesCurricularesService.criar(dados);
   }
 
   @Put(':id')
-  atualizar(@Param('id') id: string, @Body() dados: any) {
+  atualizar(
+    @Param('id') id: string,
+    @Body() dados: UpdateUnidadeCurricularDto,
+  ) {
     return this.unidadesCurricularesService.atualizar(id, dados);
   }
 

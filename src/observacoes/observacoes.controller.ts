@@ -1,5 +1,6 @@
 import { Body, Controller, Get, Param, Post } from '@nestjs/common';
 import { ObservacoesService } from './observacoes.service';
+import { CreateObservacaoDto } from './dto/create-observacao.dto';
 
 @Controller('observacoes')
 export class ObservacoesController {
@@ -23,7 +24,7 @@ export class ObservacoesController {
   }
 
   @Post()
-  criar(@Body() dados: any) {
+  criar(@Body() dados: CreateObservacaoDto) {
     return this.observacoesService.criar(dados);
   }
 }
